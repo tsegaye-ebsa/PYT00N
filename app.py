@@ -1,6 +1,5 @@
-favorite_language = "Python"
-year= 2024
-
-favorite_language , year = 2024, "Python"
-print(favorite_language)
-print(year)
+print ("welcome to Brand name generator")
+city_name = input("what is your name? \n")
+pet_name = input("what is your pet name? \n")
+brand_name =  city_name + " " + pet_name
+print("your brand name could be " + brand_name)
