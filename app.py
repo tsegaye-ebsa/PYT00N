@@ -1,5 +1,6 @@
-print ("welcome to Brand name generator")
-city_name = input("what is your name? \n")
-pet_name = input("what is your pet name? \n")
-brand_name =  city_name + " " + pet_name
-print("your brand name could be " + brand_name)
+age = 18
+ticket = True 
+
+if age >= 21 and ticket == True:
+    print("You can enter the club")
+else:    print("You cannot enter the club")
