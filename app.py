@@ -1,11 +1,12 @@
 import requests
 
 amount= int(input("How much money do you want to convert? "))
+dollar = input("(e.g. USD, EUR, GBP) ").upper()
 the_currency = input("What currency do you want to convert to? (e.g. EUR, GBP, JPY) ")
-data_to_send = requests.get(f"https://api.exchangerate-api.com/v4/latest/USD")
+data_to_send = requests.get(f"https://api.exchangerate-api.com/v4/latest/{dollar}")
 data= data_to_send.json()
 change = data["rates"][the_currency] 
-print (f" 1 one usd is equal to {data['rates'][the_currency]} {the_currency}")
+print (f" 1 one {dollar} is equal to {data['rates'][the_currency]} {the_currency}")
 mooney= (amount * change)
 print(f"{amount} usd is equal to {mooney} {the_currency}")
 print(data["rates"][the_currency])
