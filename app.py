@@ -1,31 +1,14 @@
-import random
+import requests
 
-task=[]
-leave= True
-
-
-while leave:
-  select=input("Welcome to your task manager! press 1 to add a task, press 2 to view your tasks, press 3 to exit ")
-  if select == "1":
-   task.append(input("What is your task? "))
-  elif select == "2":
-      print("Here are your tasks: ")
-      inde = 1
-      if len(task) == 0:
-           print("You have no tasks!") 
-      else:
-          for x in task:
-            inde += 1
-            print(f"task{inde}: {x}")
-  elif select == "3":
-   ask=int(input("enter task numebr you want to remove "))
-   if 0 > len(task) < ask:
-    print("task not found")
-   else:
-    task.pop(ask-1)
-  else:
-    leave= False
-  
+amount= int(input("How much money do you want to convert? "))
+the_currency = input("What currency do you want to convert to? (e.g. EUR, GBP, JPY) ")
+data_to_send = requests.get(f"https://api.exchangerate-api.com/v4/latest/USD")
+data= data_to_send.json()
+change = data["rates"][the_currency] 
+print (f" 1 one usd is equal to {data['rates'][the_currency]} {the_currency}")
+mooney= (amount * change)
+print(f"{amount} usd is equal to {mooney} {the_currency}")
+print(data["rates"][the_currency])
 
     
 #print(f"the evnt is in {my_event["city"]} and has {my_event["tickets_left"]} tickets left")
